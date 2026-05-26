@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garden Plants Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <div class="header-inner">
+        <span class="header-icon">🌿</span>
+        <h1>Garden Plants Manager</h1>
+      </div>
+    </header>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div id="toast" class="toast hidden"></div>
+
+    <main class="main">
+
+      <!-- ── FORM CARD ── -->
+      <section class="card form-card">
+        <h2 id="form-title">Tambah Tanaman</h2>
+
+        <form id="plant-form" novalidate>
+          <input type="hidden" id="plant-id" />
+
+          <div class="field">
+            <label for="flower-name">Nama Bunga</label>
+            <input
+              type="text"
+              id="flower-name"
+              placeholder="Contoh: Mawar Merah"
+              autocomplete="off"
+              required
+            />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="field">
+            <label for="waters-need">Kebutuhan Air (mL)</label>
+            <input
+              type="number"
+              id="waters-need"
+              placeholder="Contoh: 250"
+              min="0"
+              required
+            />
+            <span class="field-error" id="err-water"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">
+              <span class="btn-icon">➕</span> Tambah
+            </button>
+            <button type="button" id="btn-cancel" class="btn btn-ghost hidden">
+              Batal
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── TABLE CARD ── -->
+      <section class="card table-card">
+        <div class="table-header">
+          <h2>Daftar Tanaman</h2>
+          <div class="table-meta">
+            <span id="plant-count" class="badge">0 tanaman</span>
+            <button id="btn-refresh" class="btn btn-ghost btn-sm" title="Refresh">
+              🔄 Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading skeleton -->
+        <div id="loading" class="loading-wrap">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="empty-state hidden">
+          <span class="empty-icon">🌱</span>
+          <p>Belum ada tanaman. Tambahkan yang pertama!</p>
+        </div>
+
+        <!-- Table -->
+        <div id="table-wrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-id">#</th>
+                <th>Nama Bunga</th>
+                <th class="col-water">Air (mL)</th>
+                <th class="col-action">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="plant-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── DELETE CONFIRM MODAL ── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <span class="modal-icon">🗑️</span>
+      <h3>Hapus Tanaman?</h3>
+      <p id="modal-msg">Apakah kamu yakin ingin menghapus tanaman ini?</p>
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-ghost">Batal</button>
+        <button id="btn-modal-confirm" class="btn btn-danger">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
